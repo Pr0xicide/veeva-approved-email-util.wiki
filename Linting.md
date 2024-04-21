@@ -1,5 +1,7 @@
 Still a **WORK IN PROGRESS**.
 
+Part of the library which contains functions that act as a linter for the source code of approved emails.
+
 ## Token: Email Fragment
 
 Validates if an email fragment has been defined correctly or not.
