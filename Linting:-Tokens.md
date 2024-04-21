@@ -5,7 +5,7 @@ Validates if an email fragment has been defined correctly or not.
 Example:
 
 ```JS
-const {lint: {token}} = require('./veeva-email-util')
+const {lint: {token}} = require('./veeva-approved-email-util')
 const fragmentObj = {
   line: 1
   type: token.type.EMAIL_FRAGMENT
@@ -27,7 +27,7 @@ Validates if user input tokens are defined correctly or not.
 Example:
 
 ```JS
-const {lint: {token}} = require('./veeva-email-util')
+const {lint: {token}} = require('./veeva-approved-email-util')
 const inputTokenObj = {
   line: 1
   type: token.type.USER_INPUT
