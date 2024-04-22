@@ -16,8 +16,9 @@ console.log(emailFragment.isValid(validCode))
 console.log(emailFragment.isValid(invalidCode))
 // Result: 
 // [
-//   grade: 'ERROR',
-//   message: '...'
+//   { line: 0, value: '{{customText[1|2|3]}}', type: 'user-input' },
+//   { line: 1, value: '{{customText}}', type: 'user-input' }
+//   ...
 // ]
 ```
 
