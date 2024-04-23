@@ -45,3 +45,7 @@ console.log(templateFragment.isValid(invalidCode))
 //   ...
 // ]
 ```
+
+## Additional Links
+
+- [Approved Email Configuration Tokens](https://crmhelp.veeva.com/doc/Content/CRM_topics/Multichannel/ApprovedEmail/ManageCreateContent/CreatingContent/ConfigTokens.htm) - for full support on what tokens are supported in which document type
