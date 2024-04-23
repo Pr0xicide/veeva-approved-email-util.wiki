@@ -1,11 +1,11 @@
 ## Email Fragments
 
-Searches for tokens that are not supported in email fragments.
+Searches for tokens that are not supported in email fragments. Returns an array of objects containing the tokens that are not supported in email fragments.
 
 Example:
 
 ```JS
-const {file: {emailFragment}} = require('veeva-approved-email-util')
+const {file: {emailFragment}} = require('veeva-approved-email-util').lint
 
 const validCode = '{{accFname}} {{accLname}} {{PieceLink}}'
 const invalidCode = '{{customText[1|2|3]}} {{customText}}'
@@ -16,7 +16,7 @@ console.log(emailFragment.isValid(validCode))
 console.log(emailFragment.isValid(invalidCode))
 // Result: 
 // [
-//   { line: 0, value: '{{customText[1|2|3]}}', type: 'user-input' },
+//   { line: 1, value: '{{customText[1|2|3]}}', type: 'user-input' },
 //   { line: 1, value: '{{customText}}', type: 'user-input' }
 //   ...
 // ]
@@ -24,8 +24,24 @@ console.log(emailFragment.isValid(invalidCode))
 
 ## Template Fragments
 
+Searches for tokens that are not supported in template fragments. Returns an array of objects containing the tokens that are not supported in template fragments.
+
+Example:
+
 ```JS
+const {file: {templateFragment}} = require('veeva-approved-email-util').lint
 
+const validCode = '{{accFname}} {{accLname}}'
+const invalidCode = '{{customText[1|2|3]}} {{customText}}'
+
+console.log(templateFragment.isValid(validCode))
+// Result: true
+
+console.log(templateFragment.isValid(invalidCode))
+// Result: 
+// [
+//   { line: 1, value: '{{customText[1|2|3]}}', type: 'user-input' },
+//   { line: 1, value: '{{customText}}', type: 'user-input' }
+//   ...
+// ]
 ```
-
-## Additional Links
