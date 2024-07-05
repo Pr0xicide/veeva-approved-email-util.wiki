@@ -1,3 +1,5 @@
+List of functions to lint Veeva approved email tokens.
+
 ## Email Fragments
 
 Validates if an email fragment has been defined correctly or not.
