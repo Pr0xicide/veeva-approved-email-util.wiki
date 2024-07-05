@@ -8,7 +8,7 @@ Example:
 
 ```JS
 const { CATEGORY_TYPES } = require('veeva-approved-email-util/lib/tokens/category')
-const { lint } = require('veeva-approved-email-util/lib/linting/token/vault')
+const { lint } = require('veeva-approved-email-util/lib/linting/token/email-fragment')
 
 const veevaToken = {
   type: CATEGORY_TYPES.EMAIL_FRAGMENT,
