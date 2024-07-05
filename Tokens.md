@@ -102,7 +102,7 @@ Essentially the **opposite of** `buildDropdownToken`. Retrieves an array of all 
 Important Notes:
 
 - function will return `false` if parameter is not a string type
-- this function `not` validate/lint of dropdown options
+- this function `not` validate/lint the dropdown options found
 
 Example:
 
