@@ -1,6 +1,8 @@
 List of functions for building/reading Veeva tokens.
 
-## getVeevaTokens
+## Retrieve
+
+### getVeevaTokens
 
 Retrieves all Veeva tokens in the provided string parameter. Then returns an array of objects of all tokens found within the string parameter.
 
@@ -43,7 +45,9 @@ console.log(getVeevaTokens(123))
 // Result: false
 ```
 
-## determineTokenCategory
+## Token Category
+
+### determineTokenCategory
 
 Loops through the tokens returned from the `getVeevaTokens` function and determines the token category and inserts the category in the array.
 
@@ -80,7 +84,9 @@ console.log(veevaTokens)
 // ]
 ```
 
-## buildDropdownToken
+## Dropdowns
+
+### buildDropdownToken
 
 Constructs a Veeva approved email dropdown/picklist token by providing an array of strings.
 
@@ -97,7 +103,7 @@ console.log(buildDropdownToken([]))
 // Result: false
 ```
 
-## getDropdownOptions
+### getDropdownOptions
 
 Essentially the **opposite of** `buildDropdownToken`. Retrieves an array of all dropdown/picklist options from a dropdown/picklist token string.
 
