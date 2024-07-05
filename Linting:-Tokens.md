@@ -11,8 +11,8 @@ const { CATEGORY_TYPES } = require('veeva-approved-email-util/lib/tokens/categor
 const { lint } = require('veeva-approved-email-util/lib/linting/token/vault')
 
 const veevaToken = {
+  type: CATEGORY_TYPES.EMAIL_FRAGMENT,
   line: 1,
-  type: CATEGORY_TYPES .EMAIL_FRAGMENT,
   token: '{{insertEmailFragments[-1,3]}}',
 }
 
