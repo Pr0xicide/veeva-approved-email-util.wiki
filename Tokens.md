@@ -1,5 +1,3 @@
-# Token Functions
-
 ## getVeevaTokens
 
 Retrieves all Veeva tokens in the provided string parameter. Then returns an array of objects of all tokens found within the string parameter.
