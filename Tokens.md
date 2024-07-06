@@ -4,15 +4,11 @@ List of functions for building/reading Veeva tokens.
 
 ### getVeevaTokens
 
-Retrieves all Veeva tokens in the provided string parameter. Then returns an array of objects of all tokens found within the string parameter.
-
-Can use [fs.readFile](https://nodejs.org/dist/latest-v6.x/docs/api/fs.html#fs_fs_readfile_file_options_callback) to obtain the source code of an HTML file as a string.
+Retrieves an array of Veeva tokens located in the HTML source code enclosed in {{}} brackets. Use [fs.readFile](https://nodejs.org/dist/latest-v6.x/docs/api/fs.html#fs_fs_readfile_file_options_callback) to obtain the source code of an HTML file as a string.
 
 Important Notes:
 
-- this function will **NOT** validate/lint if a token is valid or not
-- function will return `false` if the parameter is not a String type
-- Veeva tokens are determined by anything inside of double curly brackets `{{}}`
+- this function will **NOT** validate/lint the HTML source code
 
 Example:
 
@@ -45,7 +41,7 @@ console.log(getVeevaTokens(123))
 // Result: false
 ```
 
-## Token Category
+## Category
 
 ### determineTokenCategory
 
@@ -74,14 +70,59 @@ console.log(veevaTokens)
 //   {
 //     line: 5,
 //     token: '{{customText[Hi|Hello|Dear]}}',
-//     type: 'user input',
+//     category: 'user input',
 //   },
 //   {
 //     line: 5,
 //     token: '{{accLname}}',
-//     type: 'content',
+//     category: 'content',
 //   }
 // ]
+```
+
+### getTokenCategorySummary
+
+Get a summary on the number of tokens per each category from the `determineTokenCategory` function.
+
+Example:
+
+```js
+const { getTokenCategorySummary } = require('veeva-approved-email-util/lib/tokens/category')
+
+const veevaTokens = [
+  {
+    line: 5,
+    token: '{{customText[Hi|Hello|Dear]}}',
+    category: 'user input',
+  },
+  {
+    line: 5,
+    token: '{{accFname}}',
+    category: 'content',
+  },
+  {
+    line: 5,
+    token: '{{accLname}}',
+    category: 'content',
+  },  
+]
+
+const summary = getTokenCategorySummary(veevaTokens)
+console.log(summary)
+
+//  Result:
+// {
+//   'content': 2,
+//   'consent': 0,
+//   'functionality': 0,
+//   'user input': 1,
+//   'email fragment': 0,
+//   'template fragment': 0,
+//   'signature': 0,
+//   'unsubscribe': 0,
+//   'vault': 0,
+//   'unknown': 0
+// }
 ```
 
 ## Dropdowns
