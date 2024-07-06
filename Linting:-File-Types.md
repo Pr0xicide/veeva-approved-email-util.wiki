@@ -1,3 +1,11 @@
+List of functions to lint Veeva approved email HTML files.
+
+Currently there are only 3 file types:
+
+1. [email template](#email-template)
+2. [email fragment](#email-fragment)
+3. [template fragment](#template-fragment)
+
 ## Email Template
 
 Since email template files support all Veeva tokens. This checks for any duplicate tokens that should not be appearing more than one in any email template HTML file.
